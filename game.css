@@ -1,0 +1,277 @@
+/* 绘画游戏页 —— 复用 styles.css 里的顶栏 / 面板 / 按钮，这里只写游戏特有的部分 */
+
+/* ---------- 画布 ---------- */
+
+#gameBoard {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  aspect-ratio: 900 / 600;
+  background: #fff;
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--border), var(--shadow-md);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* ---------- 模式选择 ---------- */
+
+.mode-list { display: flex; flex-direction: column; gap: 8px; }
+
+.mode-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface-soft);
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background .14s ease, border-color .14s ease, transform .14s ease;
+}
+
+.mode-btn strong { font-size: 13.5px; font-weight: 700; }
+.mode-btn span { font-size: 11.5px; line-height: 1.45; color: var(--text-soft); }
+
+.mode-btn:hover { background: var(--accent-soft); }
+.mode-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.mode-btn.active span { color: #4b4f9e; }
+
+/* ---------- 难度选择 ---------- */
+
+.diff-list {
+  display: flex;
+  gap: 6px;
+}
+
+.diff-btn {
+  flex: 1 1 0;
+  height: 32px;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-soft);
+  background: var(--surface-soft);
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background .14s ease, color .14s ease, border-color .14s ease;
+}
+
+.diff-btn:hover { background: var(--accent-soft); color: var(--accent); }
+
+.diff-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- 顶部 HUD ---------- */
+
+.game-hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-md);
+  user-select: none;
+  pointer-events: none;
+}
+
+.hud-item {
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-soft);
+  border-radius: 999px;
+}
+
+.hud-item.hud-time { color: #b45309; background: #fff7ed; }
+.hud-item.hud-time.urgent { color: #b91c1c; background: #fee2e2; }
+
+/* ---------- 结果 / 开始 卡片 ---------- */
+
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(238, 241, 247, .55);
+  backdrop-filter: blur(3px);
+}
+
+.game-overlay[hidden] { display: none; }
+
+.game-card {
+  width: min(420px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(20, 24, 40, .16);
+  text-align: center;
+}
+
+.game-card h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.game-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.game-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 16px 0 4px;
+  text-align: left;
+}
+
+.stat-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+
+.stat-row b {
+  font-size: 14px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-big {
+  margin: 14px 0 2px;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-tag {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/* ---------- 墨水条（保护小人） ---------- */
+
+.ink-bar {
+  height: 10px;
+  background: var(--surface-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ink-bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #818cf8, #4338ca);
+  transition: width .12s linear, background .3s ease;
+}
+
+.ink-bar.low i { background: linear-gradient(90deg, #fb923c, #dc2626); }
+
+/* ---------- 每关成绩 ---------- */
+
+.round-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.round-list:empty::after {
+  content: "还没开始";
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.round-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+
+.round-row .round-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.round-row .round-bar {
+  flex: none;
+  width: 64px;
+  height: 6px;
+  background: var(--surface-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.round-row .round-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #818cf8, #4338ca);
+  transition: width .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.round-row b {
+  flex: none;
+  min-width: 26px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .game-hud { top: 10px; left: 10px; }
+  .game-card { padding: 18px; }
+  .score-big { font-size: 38px; }
+}
